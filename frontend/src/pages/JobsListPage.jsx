@@ -73,23 +73,23 @@ export default function JobsListPage({ inDashboard = false }) {
       {inDashboard && <Breadcrumbs items={[{ label: 'Dashboard', to: '/seeker/dashboard' }, { label: 'Browse Jobs' }]} />}
 
       <div className={inDashboard ? '' : 'text-center'}>
-        <p className="text-[11px] font-bold uppercase tracking-[0.09em] text-brand-600">YOUR NEXT CHAPTER STARTS HERE</p>
-        <h1 className="mt-1.5 text-[30px] font-bold tracking-[-0.02em] text-[#0F172A] sm:text-[34px]">Find your next opportunity</h1>
+        <p className="text-[11px] font-bold uppercase tracking-[0.09em] text-brand-600 dark:text-brand-400">YOUR NEXT CHAPTER STARTS HERE</p>
+        <h1 className="mt-1.5 text-[30px] font-bold tracking-[-0.02em] text-[#0F172A] dark:text-[#F1F5F9] sm:text-[34px]">Find your next opportunity</h1>
       </div>
 
       <form
         onSubmit={(e) => { e.preventDefault(); setPage(1); fetchJobs(); }}
-        className="mt-6 grid gap-2 rounded-2xl border border-[#E2E8F0] bg-white p-2 shadow-[0_6px_24px_-12px_rgba(15,23,42,0.08)] md:grid-cols-12"
+        className="mt-6 grid gap-2 rounded-2xl border border-[#E2E8F0] dark:border-[#263554] bg-white dark:bg-[#131D31] p-2 shadow-[0_6px_24px_-12px_rgba(15,23,42,0.08)] md:grid-cols-12"
       >
         <div className="relative md:col-span-5">
-          <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+          <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400 dark:text-slate-500" />
           <input value={q} onChange={(e) => { setQ(e.target.value); setPage(1); }} placeholder="Search job title, keyword, or company" className="h-11 w-full rounded-xl border-0 bg-transparent pl-10 pr-3 text-sm focus:outline-none" />
         </div>
-        <select value={categoryId} onChange={(e) => { setCategoryId(e.target.value); setPage(1); }} className="h-11 rounded-xl border-slate-200 bg-transparent px-3 text-sm text-slate-700 md:col-span-3 md:border-l">
+        <select value={categoryId} onChange={(e) => { setCategoryId(e.target.value); setPage(1); }} className="h-11 rounded-xl border-slate-200 dark:border-[#263554] bg-transparent px-3 text-sm text-slate-700 dark:text-slate-300 md:col-span-3 md:border-l">
           <option value="">All categories</option>
           {categories.map((c) => <option key={c.categoryId} value={c.categoryId}>{c.categoryName}</option>)}
         </select>
-        <select value={employmentTypeId} onChange={(e) => { setEmploymentTypeId(e.target.value); setPage(1); }} className="h-11 rounded-xl border-slate-200 bg-transparent px-3 text-sm text-slate-700 md:col-span-2 md:border-l">
+        <select value={employmentTypeId} onChange={(e) => { setEmploymentTypeId(e.target.value); setPage(1); }} className="h-11 rounded-xl border-slate-200 dark:border-[#263554] bg-transparent px-3 text-sm text-slate-700 dark:text-slate-300 md:col-span-2 md:border-l">
           <option value="">All job types</option>
           {empTypes.map((t) => <option key={t.id} value={t.id}>{t.name}</option>)}
         </select>
@@ -97,33 +97,33 @@ export default function JobsListPage({ inDashboard = false }) {
       </form>
 
       <div className="mt-8 grid gap-6 lg:grid-cols-[240px_1fr]">
-        <aside className="h-fit rounded-2xl border border-[#E2E8F0] bg-white p-5 space-y-5">
+        <aside className="h-fit rounded-2xl border border-[#E2E8F0] dark:border-[#263554] bg-white dark:bg-[#131D31] p-5 space-y-5">
           <div className="flex items-center justify-between">
-            <h2 className="text-sm font-bold text-[#0F172A]">Filters</h2>
-            {hasFilters && <button type="button" onClick={clearFilters} className="inline-flex items-center gap-0.5 text-xs font-medium text-brand-600 hover:underline"><X className="h-3 w-3" /> Reset</button>}
+            <h2 className="text-sm font-bold text-[#0F172A] dark:text-[#F1F5F9]">Filters</h2>
+            {hasFilters && <button type="button" onClick={clearFilters} className="inline-flex items-center gap-0.5 text-xs font-medium text-brand-600 dark:text-brand-400 hover:underline"><X className="h-3 w-3" /> Reset</button>}
           </div>
           <div>
-            <label className="mb-1.5 block text-xs font-semibold text-[#475569]">Location</label>
+            <label className="mb-1.5 block text-xs font-semibold text-[#475569] dark:text-[#CBD5E1]">Location</label>
             <input value={location} onChange={(e) => { setLocation(e.target.value); setPage(1); }} placeholder="City or Remote" className="input-field py-2 text-xs" />
           </div>
           <div>
-            <p className="mb-2 text-xs font-semibold text-[#475569]">Employment Type</p>
+            <p className="mb-2 text-xs font-semibold text-[#475569] dark:text-[#CBD5E1]">Employment Type</p>
             <div className="space-y-2">
               {empTypes.map((t) => (
-                <label key={t.id} className="flex cursor-pointer items-center gap-2 text-xs text-[#475569]">
+                <label key={t.id} className="flex cursor-pointer items-center gap-2 text-xs text-[#475569] dark:text-[#CBD5E1]">
                   <input type="radio" name="empType" checked={String(employmentTypeId) === String(t.id)} onChange={() => { setEmploymentTypeId(String(t.id)); setPage(1); }} />
                   {t.name}
                 </label>
               ))}
-              {employmentTypeId && <button type="button" onClick={() => { setEmploymentTypeId(''); setPage(1); }} className="text-xs font-medium text-brand-600 hover:underline">Show all types</button>}
+              {employmentTypeId && <button type="button" onClick={() => { setEmploymentTypeId(''); setPage(1); }} className="text-xs font-medium text-brand-600 dark:text-brand-400 hover:underline">Show all types</button>}
             </div>
           </div>
         </aside>
 
         <div>
           <div className="mb-4 flex items-center justify-between">
-            <p className="text-sm font-semibold text-[#0F172A]">{loading ? 'Loading...' : `${result.totalCount} ${result.totalCount === 1 ? 'opportunity' : 'opportunities'}`}</p>
-            <select value={sortBy} onChange={(e) => { setSortBy(e.target.value); setPage(1); }} className="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-[#475569]">
+            <p className="text-sm font-semibold text-[#0F172A] dark:text-[#F1F5F9]">{loading ? 'Loading...' : `${result.totalCount} ${result.totalCount === 1 ? 'opportunity' : 'opportunities'}`}</p>
+            <select value={sortBy} onChange={(e) => { setSortBy(e.target.value); setPage(1); }} className="rounded-lg border border-slate-200 dark:border-[#263554] bg-white dark:bg-[#131D31] px-3 py-1.5 text-xs font-medium text-[#475569] dark:text-[#CBD5E1]">
               <option value="newest">Newest first</option>
               <option value="deadline">Closing soonest</option>
             </select>

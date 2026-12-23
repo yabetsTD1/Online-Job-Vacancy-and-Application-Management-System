@@ -23,6 +23,7 @@ import {
   Tags,
 } from 'lucide-react';
 import { BrandLogo } from '../components/UI';
+import ThemeToggle from '../components/ThemeToggle';
 import { useAuth } from '../context/AuthContext';
 
 const ROLE_CONFIG = {
@@ -183,7 +184,7 @@ export default function DashboardLayout() {
   );
 
   return (
-    <div className="flex min-h-screen bg-[#F8FAFC]">
+    <div className="flex min-h-screen bg-[#F8FAFC] dark:bg-[#0B1220]">
       {/* Desktop Fixed 260px Dark Navy Sidebar */}
       <aside className="hidden w-[260px] shrink-0 lg:fixed lg:inset-y-0 lg:block">
         {sidebarContent}
@@ -208,26 +209,27 @@ export default function DashboardLayout() {
       {/* Main Content Area */}
       <div className="flex min-w-0 flex-1 flex-col lg:pl-[260px]">
         {/* Top Bar (72px height, #FFFFFF) */}
-        <header className="sticky top-0 z-30 flex h-[72px] items-center justify-between border-b border-[#E2E8F0] bg-white px-4 sm:px-6 lg:px-8">
+        <header className="sticky top-0 z-30 flex h-[72px] items-center justify-between border-b border-[#E2E8F0] bg-white px-4 sm:px-6 lg:px-8 dark:border-[#263554] dark:bg-[#0B1220]">
           <div className="flex items-center gap-3">
             <button
               type="button"
               onClick={() => setSidebarOpen(true)}
-              className="rounded-lg p-2 text-slate-600 hover:bg-slate-100 lg:hidden"
+              className="rounded-lg p-2 text-slate-600 hover:bg-slate-100 lg:hidden dark:text-slate-300 dark:hover:bg-white/10 dark:hover:text-white"
               aria-label="Open menu"
             >
               <Menu className="h-5 w-5" />
             </button>
             <div className="leading-tight">
-              <p className="text-[11px] font-medium text-[#64748B]">Workspace</p>
-              <p className="text-[15px] font-semibold text-[#0F172A]">{pageTitle}</p>
+              <p className="text-[11px] font-medium text-[#64748B] dark:text-[#94A3B8]">Workspace</p>
+              <p className="text-[15px] font-semibold text-[#0F172A] dark:text-[#F1F5F9]">{pageTitle}</p>
             </div>
           </div>
 
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2">
+            <ThemeToggle />
             <Link
               to="/jobs"
-              className="relative flex h-9 w-9 items-center justify-center rounded-lg text-[#64748B] hover:bg-slate-100 hover:text-slate-900"
+              className="relative flex h-9 w-9 items-center justify-center rounded-lg text-[#64748B] hover:bg-slate-100 hover:text-slate-900 dark:text-[#94A3B8] dark:hover:bg-white/10 dark:hover:text-white"
               title="Browse public job board"
             >
               <Bell className="h-4.5 w-4.5" />
@@ -238,7 +240,7 @@ export default function DashboardLayout() {
               <button
                 type="button"
                 onClick={() => setDropdownOpen((v) => !v)}
-                className="flex items-center gap-2.5 rounded-xl px-2 py-1.5 text-sm font-medium text-[#0F172A] hover:bg-slate-50"
+                className="flex items-center gap-2.5 rounded-xl px-2 py-1.5 text-sm font-medium text-[#0F172A] hover:bg-slate-50 dark:text-[#F1F5F9] dark:hover:bg-white/10"
               >
                 <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#3B82F6] text-xs font-bold text-white">
                   {initials}
@@ -251,17 +253,17 @@ export default function DashboardLayout() {
 
               {dropdownOpen && (
                 <div
-                  className="absolute right-0 mt-2 w-56 rounded-xl border border-slate-200 bg-white py-1.5 shadow-elevated"
+                  className="absolute right-0 mt-2 w-56 rounded-xl border border-slate-200 bg-white py-1.5 shadow-elevated dark:border-[#263554] dark:bg-[#131D31]"
                   onMouseLeave={() => setDropdownOpen(false)}
                 >
-                  <div className="border-b border-slate-100 px-3.5 py-2.5">
-                    <p className="truncate text-sm font-semibold text-slate-900">{user?.fullName}</p>
-                    <p className="truncate text-xs text-slate-500">{user?.email}</p>
+                  <div className="border-b border-slate-100 px-3.5 py-2.5 dark:border-[#1E293B]">
+                    <p className="truncate text-sm font-semibold text-slate-900 dark:text-[#F1F5F9]">{user?.fullName}</p>
+                    <p className="truncate text-xs text-slate-500 dark:text-slate-400">{user?.email}</p>
                   </div>
                   <Link
                     to={profileLink}
                     onClick={() => setDropdownOpen(false)}
-                    className="flex items-center gap-2 px-3.5 py-2 text-sm text-slate-700 hover:bg-slate-50"
+                    className="flex items-center gap-2 px-3.5 py-2 text-sm text-slate-700 hover:bg-slate-50 dark:text-slate-300 dark:hover:bg-white/10 dark:hover:text-white"
                   >
                     <UserCircle className="h-4 w-4 text-slate-400" />
                     My Profile
@@ -269,7 +271,7 @@ export default function DashboardLayout() {
                   <button
                     type="button"
                     onClick={handleLogout}
-                    className="flex w-full items-center gap-2 px-3.5 py-2 text-sm text-red-600 hover:bg-red-50"
+                    className="flex w-full items-center gap-2 px-3.5 py-2 text-sm text-red-600 hover:bg-red-50 dark:text-red-400 dark:hover:bg-red-950/50"
                   >
                     <LogOut className="h-4 w-4" />
                     Log out

@@ -85,61 +85,24 @@ export default function RegisterPage() {
   };
 
   return (
-    <div className="grid min-h-screen lg:grid-cols-2">
-      {/* Left Navy-to-Royal-Blue Gradient Panel */}
-      <div
-        className="hidden flex-col justify-between p-12 text-white lg:flex xl:p-16"
-        style={{
-          background: 'linear-gradient(145deg, #0B193D 0%, #0E2356 48%, #12398A 100%)',
-        }}
-      >
-        <BrandLogo to="/" size="lg" dark />
-
-        <div className="max-w-md space-y-6">
-          <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-[#93C5FD]">
-            THE BETTER WAY FORWARD
-          </p>
-          <h2 className="text-4xl font-medium leading-[1.15] tracking-[-0.02em] xl:text-[44px]">
-            Your next chapter starts here.
-          </h2>
-          <p className="text-[15px] leading-relaxed text-[#CBD5E1]">
-            Create your free JobConnect profile to discover verified openings, manage your CV securely, or hire top talent.
-          </p>
-
-          <blockquote className="border-l-2 border-[#60A5FA] pl-5 pt-1">
-            <p className="text-[15px] leading-relaxed text-white/95">
-              “We went from posting our first role to shortlisting incredible candidates in less than a week.”
-            </p>
-            <footer className="mt-2.5 text-xs font-medium text-[#BFDBFE]">
-              — Marcus Reed, Northstar Labs
-            </footer>
-          </blockquote>
-        </div>
-
-        <p className="text-xs text-[#94A3B8]">
-          © {new Date().getFullYear()} JobConnect Recruitment Platform
-        </p>
-      </div>
-
-      {/* Right White Form Panel */}
-      <div className="flex flex-col bg-white px-6 py-8 sm:px-12 lg:px-14">
-        <div className="flex items-center justify-between">
-          <Link
-            to="/"
-            className="inline-flex items-center gap-1.5 text-sm font-medium text-[#64748B] transition-colors hover:text-[#0F172A]"
-          >
-            <ArrowLeft className="h-4 w-4" /> Back to home
-          </Link>
-          <div className="lg:hidden">
+    <div className="auth-shell flex min-h-screen flex-col">
+      <div className="flex flex-1 items-center justify-center px-4 py-12 sm:px-6">
+        <div className="w-full max-w-[560px]">
+          <div className="mb-6 flex items-center justify-between">
             <BrandLogo to="/" />
+            <Link
+              to="/"
+              className="inline-flex items-center gap-1.5 text-sm font-medium text-[#64748B] dark:text-[#94A3B8] transition-colors hover:text-[#0F172A] dark:hover:text-white"
+            >
+              <ArrowLeft className="h-4 w-4" /> Back to home
+            </Link>
           </div>
-        </div>
 
-        <div className="mx-auto my-auto w-full max-w-[460px] py-8">
-          <h1 className="text-[30px] font-medium tracking-[-0.02em] text-[#0F172A]">
+          <div className="auth-card p-6 sm:p-8">
+          <h1 className="text-[30px] font-medium tracking-[-0.02em] text-[#0F172A] dark:text-[#F1F5F9]">
             Create your account
           </h1>
-          <p className="mt-1 text-sm text-[#64748B]">
+          <p className="mt-1 text-sm text-[#64748B] dark:text-[#94A3B8]">
             Choose your account type and enter your details.
           </p>
 
@@ -158,20 +121,20 @@ export default function RegisterPage() {
                   onClick={() => update('role', opt.value)}
                   className={`flex flex-col items-start rounded-xl border p-3.5 text-left transition-all ${
                     selected
-                      ? 'border-brand-600 bg-[#EFF6FF] ring-2 ring-brand-500/15'
-                      : 'border-[#E2E8F0] bg-white hover:border-slate-300'
+                      ? 'border-brand-600 bg-[#EFF6FF] dark:bg-[#1E3A8A]/40 ring-2 ring-brand-500/15 dark:ring-brand-400/20'
+                      : 'border-[#E2E8F0] dark:border-[#263554] bg-white dark:bg-[#131D31] hover:border-slate-300 dark:hover:border-[#334155]'
                   }`}
                 >
-                  <Icon className={`h-5 w-5 ${selected ? 'text-brand-600' : 'text-slate-400'}`} />
-                  <span className="mt-2 text-sm font-semibold text-[#0F172A]">{opt.label}</span>
-                  <span className="text-xs text-[#64748B]">{opt.sub}</span>
+                  <Icon className={`h-5 w-5 ${selected ? 'text-brand-600 dark:text-brand-400' : 'text-slate-400 dark:text-slate-500'}`} />
+                  <span className="mt-2 text-sm font-semibold text-[#0F172A] dark:text-[#F1F5F9]">{opt.label}</span>
+                  <span className="text-xs text-[#64748B] dark:text-[#94A3B8]">{opt.sub}</span>
                 </button>
               );
             })}
           </div>
 
           {error && (
-            <div className="mt-4 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700" role="alert">
+            <div className="mt-4 rounded-xl border border-red-200 dark:border-red-800 bg-red-50 dark:bg-red-950/60 px-4 py-3 text-sm text-red-700 dark:text-red-300" role="alert">
               {error}
             </div>
           )}
@@ -179,36 +142,36 @@ export default function RegisterPage() {
           <form onSubmit={handleSubmit} className="mt-5 space-y-4" noValidate>
             <div className="grid gap-3.5 sm:grid-cols-2">
               <div>
-                <label className="mb-1 block text-xs font-semibold text-[#0F172A]">First name</label>
+                <label className="mb-1 block text-xs font-semibold text-[#0F172A] dark:text-[#F1F5F9]">First name</label>
                 <input value={form.firstName} onChange={(e) => update('firstName', e.target.value)} className="input-field h-10 rounded-xl" placeholder="Jane" required />
               </div>
               <div>
-                <label className="mb-1 block text-xs font-semibold text-[#0F172A]">Last name</label>
+                <label className="mb-1 block text-xs font-semibold text-[#0F172A] dark:text-[#F1F5F9]">Last name</label>
                 <input value={form.lastName} onChange={(e) => update('lastName', e.target.value)} className="input-field h-10 rounded-xl" placeholder="Doe" required />
               </div>
             </div>
 
             {form.role === 'Employer' && (
               <div>
-                <label className="mb-1 block text-xs font-semibold text-[#0F172A]">Organization name</label>
+                <label className="mb-1 block text-xs font-semibold text-[#0F172A] dark:text-[#F1F5F9]">Organization name</label>
                 <input value={form.organizationName} onChange={(e) => update('organizationName', e.target.value)} className="input-field h-10 rounded-xl" placeholder="Northstar Labs" required />
               </div>
             )}
 
             <div className="grid gap-3.5 sm:grid-cols-2">
               <div>
-                <label className="mb-1 block text-xs font-semibold text-[#0F172A]">Email address</label>
+                <label className="mb-1 block text-xs font-semibold text-[#0F172A] dark:text-[#F1F5F9]">Email address</label>
                 <input type="email" value={form.email} onChange={(e) => update('email', e.target.value)} className="input-field h-10 rounded-xl" placeholder="jane@example.com" required />
               </div>
               <div>
-                <label className="mb-1 block text-xs font-semibold text-[#0F172A]">Phone <span className="font-normal text-slate-400">(optional)</span></label>
+                <label className="mb-1 block text-xs font-semibold text-[#0F172A] dark:text-[#F1F5F9]">Phone <span className="font-normal text-slate-400 dark:text-slate-500">(optional)</span></label>
                 <input type="tel" value={form.phoneNumber} onChange={(e) => update('phoneNumber', e.target.value)} className="input-field h-10 rounded-xl" placeholder="+1 555 0100" />
               </div>
             </div>
 
             <div className="grid gap-3.5 sm:grid-cols-2">
               <div>
-                <label className="mb-1 block text-xs font-semibold text-[#0F172A]">Password</label>
+                <label className="mb-1 block text-xs font-semibold text-[#0F172A] dark:text-[#F1F5F9]">Password</label>
                 <div className="relative">
                   <input
                     type={showPassword ? 'text' : 'password'}
@@ -221,7 +184,7 @@ export default function RegisterPage() {
                   <button
                     type="button"
                     onClick={() => setShowPassword((v) => !v)}
-                    className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600"
+                    className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 dark:text-slate-500 hover:text-slate-600 dark:hover:text-slate-400"
                     aria-label={showPassword ? 'Hide password' : 'Show password'}
                   >
                     {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
@@ -229,7 +192,7 @@ export default function RegisterPage() {
                 </div>
               </div>
               <div>
-                <label className="mb-1 block text-xs font-semibold text-[#0F172A]">Confirm password</label>
+                <label className="mb-1 block text-xs font-semibold text-[#0F172A] dark:text-[#F1F5F9]">Confirm password</label>
                 <input
                   type={showPassword ? 'text' : 'password'}
                   value={form.confirmPassword}
@@ -242,9 +205,9 @@ export default function RegisterPage() {
             </div>
 
             {form.password && (
-              <div className="flex flex-wrap gap-x-3 gap-y-1 rounded-lg bg-[#F8FAFC] px-3 py-2 text-[11px]">
+              <div className="flex flex-wrap gap-x-3 gap-y-1 rounded-lg bg-[#F8FAFC] dark:bg-[#0B1220] px-3 py-2 text-[11px]">
                 {strength.rules.map((r) => (
-                  <span key={r.label} className={r.ok ? 'font-semibold text-[#15803D]' : 'text-slate-400'}>
+                  <span key={r.label} className={r.ok ? 'font-semibold text-[#15803D] dark:text-[#4ADE80]' : 'text-slate-400 dark:text-slate-500'}>
                     {r.ok ? '✓' : '○'} {r.label}
                   </span>
                 ))}
@@ -260,11 +223,16 @@ export default function RegisterPage() {
             </button>
           </form>
 
-          <p className="mt-5 text-center text-sm text-[#64748B]">
+          <p className="mt-5 text-center text-sm text-[#64748B] dark:text-[#94A3B8]">
             Already have an account?{' '}
-            <Link to="/login" className="font-semibold text-brand-600 hover:text-brand-700">
+            <Link to="/login" className="font-semibold text-brand-600 dark:text-brand-400 hover:text-brand-700 dark:hover:text-brand-300">
               Log in
             </Link>
+          </p>
+          </div>
+
+          <p className="mt-6 text-center text-xs text-[#94A3B8] dark:text-[#64748B]">
+            © {new Date().getFullYear()} JobConnect Recruitment Platform
           </p>
         </div>
       </div>

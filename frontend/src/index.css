@@ -61,3 +61,115 @@
 ::-webkit-scrollbar-thumb:hover {
   background: #94a3b8;
 }
+
+/* Landing page hero background (light radial gradient) */
+.landing-hero {
+  background: radial-gradient(circle at 76% 42%, #eaf1ff 0%, #f4f7ff 30%, #ffffff 64%);
+}
+
+/* Auth pages (login/register) backdrop */
+.auth-shell {
+  background-color: #f8fafc;
+  background-image: radial-gradient(ellipse 90% 55% at 50% -10%, rgba(59, 130, 246, 0.07), transparent 65%);
+}
+.dark .auth-shell {
+  background-color: #080d1a;
+  background-image: radial-gradient(ellipse 90% 55% at 50% -10%, rgba(59, 130, 246, 0.16), transparent 65%);
+}
+
+/* Auth form card — visually distinct panel in both themes */
+.auth-card {
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  box-shadow: 0 10px 40px -12px rgba(15, 23, 42, 0.12), 0 4px 12px -4px rgba(15, 23, 42, 0.06);
+}
+.dark .auth-card {
+  background-color: #16233c;
+  border-color: #2e4266;
+  box-shadow: 0 12px 48px -12px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(96, 165, 250, 0.06);
+}
+
+/* ------------------------------------------------------------------ */
+/* Dark mode overrides (unlayered so they win over utility classes)   */
+/* ------------------------------------------------------------------ */
+.dark {
+  color-scheme: dark;
+}
+
+.dark body {
+  background-color: #0b1220;
+  color: #f1f5f9;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: #334155;
+}
+
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: #475569;
+}
+
+.dark .landing-hero {
+  background: radial-gradient(circle at 76% 42%, #0d1b3e 0%, #0b1220 52%, #0b1220 100%);
+}
+
+/* Shared component classes */
+.dark .btn-secondary {
+  border-color: #263554;
+  background-color: #131d31;
+  color: #cbd5e1;
+}
+.dark .btn-secondary:hover {
+  background-color: #1e293b;
+  color: #f1f5f9;
+}
+.dark .btn-primary:focus,
+.dark .btn-secondary:focus,
+.dark .btn-danger:focus {
+  --tw-ring-offset-color: #0b1220;
+}
+
+.dark .input-field {
+  border-color: #263554;
+  background-color: #131d31;
+  color: #f1f5f9;
+}
+.dark .input-field::placeholder {
+  color: #64748b;
+}
+.dark .input-field:disabled {
+  background-color: #0f172a;
+  color: #94a3b8;
+}
+.dark .input-field:focus {
+  border-color: #3b82f6;
+}
+
+.dark .label-text {
+  color: #cbd5e1;
+}
+
+.dark .card {
+  border-color: #263554;
+  background-color: #131d31;
+}
+.dark .card-hover:hover {
+  border-color: #3b82f6;
+}
+
+/* Recharts dark adjustments */
+.dark .recharts-cartesian-grid line {
+  stroke: #263554;
+}
+.dark .recharts-wrapper text {
+  fill: #94a3b8;
+}
+.dark .recharts-default-tooltip {
+  background-color: #131d31 !important;
+  border-color: #263554 !important;
+}
+.dark .recharts-default-tooltip .recharts-tooltip-label,
+.dark .recharts-default-tooltip .recharts-tooltip-item {
+  color: #f1f5f9 !important;
+}

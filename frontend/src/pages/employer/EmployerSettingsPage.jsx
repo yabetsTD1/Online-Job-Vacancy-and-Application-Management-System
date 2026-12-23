@@ -62,13 +62,13 @@ export default function EmployerSettingsPage() {
   return (
     <div className="space-y-6">
       <Breadcrumbs items={[{ label: 'Dashboard', to: '/employer/dashboard' }, { label: 'Account Settings' }]} />
-      <h1 className="text-[28px] font-bold tracking-[-0.02em] text-[#0F172A]">Edit account settings</h1>
+      <h1 className="text-[28px] font-bold tracking-[-0.02em] text-[#0F172A] dark:text-[#F1F5F9]">Edit account settings</h1>
 
       <form onSubmit={handleSave} className="grid gap-6 lg:grid-cols-3">
-        <div className="rounded-2xl border border-[#E2E8F0] bg-white p-6 shadow-[0_1px_3px_rgba(15,23,42,0.04)] lg:col-span-2 space-y-5">
-          <div className="flex items-center gap-3 border-b border-slate-100 pb-4">
-            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#EFF6FF] text-sm font-bold text-brand-600">{form.organizationName?.[0]?.toUpperCase() || 'E'}</span>
-            <h2 className="text-base font-bold text-[#0F172A]">General information</h2>
+        <div className="rounded-2xl border border-[#E2E8F0] dark:border-[#263554] bg-white dark:bg-[#131D31] p-6 shadow-[0_1px_3px_rgba(15,23,42,0.04)] lg:col-span-2 space-y-5">
+          <div className="flex items-center gap-3 border-b border-slate-100 dark:border-[#1E293B] pb-4">
+            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#EFF6FF] dark:bg-[#1E3A8A]/40 text-sm font-bold text-brand-600 dark:text-brand-400">{form.organizationName?.[0]?.toUpperCase() || 'E'}</span>
+            <h2 className="text-base font-bold text-[#0F172A] dark:text-[#F1F5F9]">General information</h2>
           </div>
 
           <div className="grid gap-4 sm:grid-cols-2">
@@ -84,11 +84,11 @@ export default function EmployerSettingsPage() {
           <div><label className="label-text">Organization description</label><textarea rows={4} value={form.organizationDescription} onChange={(e) => u('organizationDescription', e.target.value)} className="input-field" /></div>
         </div>
 
-        <div className="h-fit rounded-2xl border border-[#E2E8F0] bg-white p-6 shadow-[0_1px_3px_rgba(15,23,42,0.04)] space-y-4">
-          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#EFF6FF] text-brand-600"><ShieldCheck className="h-5 w-5" /></div>
+        <div className="h-fit rounded-2xl border border-[#E2E8F0] dark:border-[#263554] bg-white dark:bg-[#131D31] p-6 shadow-[0_1px_3px_rgba(15,23,42,0.04)] space-y-4">
+          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#EFF6FF] dark:bg-[#1E3A8A]/40 text-brand-600 dark:text-brand-400"><ShieldCheck className="h-5 w-5" /></div>
           <div>
-            <h3 className="text-base font-bold text-[#0F172A]">Save changes</h3>
-            <p className="mt-1 text-xs text-[#64748B]">Updates apply immediately to your employer account and public job listings.</p>
+            <h3 className="text-base font-bold text-[#0F172A] dark:text-[#F1F5F9]">Save changes</h3>
+            <p className="mt-1 text-xs text-[#64748B] dark:text-[#94A3B8]">Updates apply immediately to your employer account and public job listings.</p>
           </div>
           <button type="submit" disabled={saving} className="btn-primary w-full rounded-xl">{saving && <Loader2 className="h-4 w-4 animate-spin" />} Save changes</button>
           <button type="button" onClick={() => navigate('/employer/dashboard')} className="btn-secondary w-full rounded-xl">Cancel</button>

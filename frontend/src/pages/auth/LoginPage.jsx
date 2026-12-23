@@ -38,73 +38,36 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="grid min-h-screen lg:grid-cols-2">
-      {/* Left Navy-to-Royal-Blue Gradient Panel (matching Figma final_step_567.png) */}
-      <div
-        className="hidden flex-col justify-between p-12 text-white lg:flex xl:p-16"
-        style={{
-          background: 'linear-gradient(145deg, #0B193D 0%, #0E2356 48%, #12398A 100%)',
-        }}
-      >
-        <BrandLogo to="/" size="lg" dark />
-
-        <div className="max-w-md space-y-6">
-          <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-[#93C5FD]">
-            THE BETTER WAY FORWARD
-          </p>
-          <h2 className="text-4xl font-medium leading-[1.15] tracking-[-0.02em] xl:text-[44px]">
-            Welcome back to what’s next.
-          </h2>
-          <p className="text-[15px] leading-relaxed text-[#CBD5E1]">
-            Join thousands of professionals and employers building meaningful careers and stronger teams.
-          </p>
-
-          <blockquote className="border-l-2 border-[#60A5FA] pl-5 pt-1">
-            <p className="text-[15px] leading-relaxed text-white/95">
-              “JobConnect made the entire process feel clear, human, and genuinely exciting.”
-            </p>
-            <footer className="mt-2.5 text-xs font-medium text-[#BFDBFE]">
-              — Maya Chen, Product Designer
-            </footer>
-          </blockquote>
-        </div>
-
-        <p className="text-xs text-[#94A3B8]">
-          © {new Date().getFullYear()} JobConnect Recruitment Platform
-        </p>
-      </div>
-
-      {/* Right White Form Panel */}
-      <div className="flex flex-col bg-white px-6 py-8 sm:px-12 lg:px-16">
-        <div className="flex items-center justify-between">
-          <Link
-            to="/"
-            className="inline-flex items-center gap-1.5 text-sm font-medium text-[#64748B] transition-colors hover:text-[#0F172A]"
-          >
-            <ArrowLeft className="h-4 w-4" /> Back to home
-          </Link>
-          <div className="lg:hidden">
+    <div className="auth-shell flex min-h-screen flex-col">
+      <div className="flex flex-1 items-center justify-center px-4 py-12 sm:px-6">
+        <div className="w-full max-w-[440px]">
+          <div className="mb-6 flex items-center justify-between">
             <BrandLogo to="/" />
+            <Link
+              to="/"
+              className="inline-flex items-center gap-1.5 text-sm font-medium text-[#64748B] dark:text-[#94A3B8] transition-colors hover:text-[#0F172A] dark:hover:text-white"
+            >
+              <ArrowLeft className="h-4 w-4" /> Back to home
+            </Link>
           </div>
-        </div>
 
-        <div className="mx-auto my-auto w-full max-w-[400px] py-10">
-          <h1 className="text-[32px] font-medium tracking-[-0.02em] text-[#0F172A]">
+          <div className="auth-card p-6 sm:p-8">
+          <h1 className="text-[32px] font-medium tracking-[-0.02em] text-[#0F172A] dark:text-[#F1F5F9]">
             Welcome back
           </h1>
-          <p className="mt-1.5 text-sm text-[#64748B]">
+          <p className="mt-1.5 text-sm text-[#64748B] dark:text-[#94A3B8]">
             Enter your details to continue.
           </p>
 
           {error && (
-            <div className="mt-5 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700" role="alert">
+            <div className="mt-5 rounded-xl border border-red-200 dark:border-red-800 bg-red-50 dark:bg-red-950/60 px-4 py-3 text-sm text-red-700 dark:text-red-300" role="alert">
               {error}
             </div>
           )}
 
           <form onSubmit={handleSubmit} className="mt-7 space-y-5" noValidate>
             <div>
-              <label htmlFor="email" className="mb-1.5 block text-sm font-semibold text-[#0F172A]">
+              <label htmlFor="email" className="mb-1.5 block text-sm font-semibold text-[#0F172A] dark:text-[#F1F5F9]">
                 Email address
               </label>
               <input
@@ -120,7 +83,7 @@ export default function LoginPage() {
             </div>
 
             <div>
-              <label htmlFor="password" className="mb-1.5 block text-sm font-semibold text-[#0F172A]">
+              <label htmlFor="password" className="mb-1.5 block text-sm font-semibold text-[#0F172A] dark:text-[#F1F5F9]">
                 Password
               </label>
               <div className="relative">
@@ -137,7 +100,7 @@ export default function LoginPage() {
                 <button
                   type="button"
                   onClick={() => setShowPassword((v) => !v)}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 dark:text-slate-500 hover:text-slate-600 dark:hover:text-slate-400"
                   aria-label={showPassword ? 'Hide password' : 'Show password'}
                 >
                   {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
@@ -158,11 +121,16 @@ export default function LoginPage() {
             </button>
           </form>
 
-          <p className="mt-6 text-center text-sm text-[#64748B]">
+          <p className="mt-6 text-center text-sm text-[#64748B] dark:text-[#94A3B8]">
             New to JobConnect?{' '}
-            <Link to="/register" className="font-semibold text-brand-600 hover:text-brand-700">
+            <Link to="/register" className="font-semibold text-brand-600 dark:text-brand-400 hover:text-brand-700 dark:hover:text-brand-300">
               Create account
             </Link>
+          </p>
+          </div>
+
+          <p className="mt-6 text-center text-xs text-[#94A3B8] dark:text-[#64748B]">
+            © {new Date().getFullYear()} JobConnect Recruitment Platform
           </p>
         </div>
       </div>

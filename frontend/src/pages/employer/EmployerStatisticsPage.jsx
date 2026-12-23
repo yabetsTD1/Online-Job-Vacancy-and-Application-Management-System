@@ -36,8 +36,8 @@ export default function EmployerStatisticsPage() {
       <Breadcrumbs items={[{ label: 'Employer', to: '/employer/dashboard' }, { label: 'Recruitment Statistics' }]} />
 
       <div>
-        <h1 className="text-2xl font-bold tracking-tight text-slate-900">Recruitment Statistics</h1>
-        <p className="mt-1 text-sm text-slate-500">Live hiring funnel metrics computed from your posted vacancies and candidate applications.</p>
+        <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100">Recruitment Statistics</h1>
+        <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">Live hiring funnel metrics computed from your posted vacancies and candidate applications.</p>
       </div>
 
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -49,10 +49,10 @@ export default function EmployerStatisticsPage() {
 
       <div className="grid gap-6 lg:grid-cols-2">
         <div className="card p-6">
-          <h2 className="text-base font-bold text-slate-900">Status Distribution</h2>
+          <h2 className="text-base font-bold text-slate-900 dark:text-slate-100">Status Distribution</h2>
           <div className="mt-4 h-72">
             {pieData.length === 0 ? (
-              <p className="flex h-full items-center justify-center text-sm text-slate-400">No applications yet.</p>
+              <p className="flex h-full items-center justify-center text-sm text-slate-400 dark:text-slate-500">No applications yet.</p>
             ) : (
               <ResponsiveContainer width="100%" height="100%">
                 <PieChart>
@@ -70,10 +70,10 @@ export default function EmployerStatisticsPage() {
         </div>
 
         <div className="card p-6">
-          <h2 className="text-base font-bold text-slate-900">Applicants per Vacancy</h2>
+          <h2 className="text-base font-bold text-slate-900 dark:text-slate-100">Applicants per Vacancy</h2>
           <div className="mt-4 h-72">
             {data.applicantsPerVacancy.length === 0 ? (
-              <p className="flex h-full items-center justify-center text-sm text-slate-400">No vacancies yet.</p>
+              <p className="flex h-full items-center justify-center text-sm text-slate-400 dark:text-slate-500">No vacancies yet.</p>
             ) : (
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={data.applicantsPerVacancy}>

@@ -76,17 +76,17 @@ export default function EmployerProfilePage() {
     <div className="space-y-6">
       <Breadcrumbs items={[{ label: 'Dashboard', to: '/employer/dashboard' }, { label: 'Company Profile' }]} />
       <div>
-        <h1 className="text-[28px] font-bold tracking-[-0.02em] text-[#0F172A]">Company Profile</h1>
-        <p className="mt-1 text-sm text-[#64748B]">Keep your organization details current for prospective candidates.</p>
+        <h1 className="text-[28px] font-bold tracking-[-0.02em] text-[#0F172A] dark:text-[#F1F5F9]">Company Profile</h1>
+        <p className="mt-1 text-sm text-[#64748B] dark:text-[#94A3B8]">Keep your organization details current for prospective candidates.</p>
       </div>
 
-      <div className="rounded-2xl border border-[#E2E8F0] bg-white p-6 sm:p-8 max-w-4xl">
-        <div className="flex flex-col gap-4 border-b border-slate-100 pb-6 sm:flex-row sm:items-center sm:justify-between">
+      <div className="rounded-2xl border border-[#E2E8F0] dark:border-[#263554] bg-white dark:bg-[#131D31] p-6 sm:p-8 max-w-4xl">
+        <div className="flex flex-col gap-4 border-b border-slate-100 dark:border-[#1E293B] pb-6 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-center gap-4">
             <OrgAvatar name={form.organizationName} logoUrl={logoUrl} size="lg" />
             <div>
-              <h2 className="font-semibold text-[#0F172A]">{form.organizationName || 'Your Organization'}</h2>
-              <p className="text-xs text-[#64748B]">PNG, JPG, or WEBP up to 2 MB</p>
+              <h2 className="font-semibold text-[#0F172A] dark:text-[#F1F5F9]">{form.organizationName || 'Your Organization'}</h2>
+              <p className="text-xs text-[#64748B] dark:text-[#94A3B8]">PNG, JPG, or WEBP up to 2 MB</p>
             </div>
           </div>
           <label className="btn-secondary cursor-pointer text-xs">
@@ -107,7 +107,7 @@ export default function EmployerProfilePage() {
           </div>
           <div><label className="label-text">Organization address</label><input value={form.organizationAddress} onChange={(e) => u('organizationAddress', e.target.value)} className="input-field" placeholder="Street, City, Country" /></div>
           <div><label className="label-text">Organization description</label><textarea rows={4} value={form.organizationDescription} onChange={(e) => u('organizationDescription', e.target.value)} className="input-field" /></div>
-          <div className="flex justify-end border-t border-slate-100 pt-5">
+          <div className="flex justify-end border-t border-slate-100 dark:border-[#1E293B] pt-5">
             <button type="submit" disabled={saving} className="btn-primary">
               {saving ? <Loader2 className="h-4 w-4 animate-spin" /> : <Save className="h-4 w-4" />} Save Profile
             </button>

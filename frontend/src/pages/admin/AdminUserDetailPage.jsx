@@ -32,7 +32,7 @@ export default function AdminUserDetailPage() {
   };
 
   if (loading) return <LoadingSpinner label="Loading user details..." />;
-  if (!detail) return <p className="text-sm text-red-600">User not found.</p>;
+  if (!detail) return <p className="text-sm text-red-600 dark:text-red-400">User not found.</p>;
 
   return (
     <div className="space-y-6">
@@ -41,8 +41,8 @@ export default function AdminUserDetailPage() {
         <div className="flex items-center gap-4">
           <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-brand-600 text-xl font-bold text-white">{detail.firstName[0]}</div>
           <div>
-            <div className="flex items-center gap-2"><h1 className="text-2xl font-bold text-[#0F172A]">{detail.fullName}</h1><StatusBadge status={detail.role} /><StatusBadge status={detail.accountStatus} /></div>
-            <p className="text-sm text-[#64748B]">{detail.email}</p>
+            <div className="flex items-center gap-2"><h1 className="text-2xl font-bold text-[#0F172A] dark:text-[#F1F5F9]">{detail.fullName}</h1><StatusBadge status={detail.role} /><StatusBadge status={detail.accountStatus} /></div>
+            <p className="text-sm text-[#64748B] dark:text-[#94A3B8]">{detail.email}</p>
           </div>
         </div>
         <div className="flex gap-2">
@@ -56,32 +56,32 @@ export default function AdminUserDetailPage() {
       </div>
 
       <div className="grid gap-6 lg:grid-cols-3">
-        <div className="rounded-2xl border border-[#E2E8F0] bg-white p-5 space-y-3 text-sm">
-          <h2 className="font-bold text-[#0F172A]">Account Information</h2>
-          <p className="flex items-center gap-2 text-[#475569]"><Mail className="h-4 w-4 text-slate-400" /> {detail.email}</p>
-          <p className="flex items-center gap-2 text-[#475569]"><Phone className="h-4 w-4 text-slate-400" /> {detail.phoneNumber || 'Not provided'}</p>
-          <p className="flex items-center gap-2 text-[#475569]"><Calendar className="h-4 w-4 text-slate-400" /> Registered {formatDate(detail.createdAt)}</p>
-          <div className="border-t border-slate-100 pt-3 grid grid-cols-2 gap-3 text-center">
-            <div className="rounded-lg bg-[#F8FAFC] p-3"><p className="text-lg font-bold text-[#0F172A]">{detail.vacancyCount}</p><p className="text-xs text-[#64748B]">Vacancies</p></div>
-            <div className="rounded-lg bg-[#F8FAFC] p-3"><p className="text-lg font-bold text-[#0F172A]">{detail.applicationCount}</p><p className="text-xs text-[#64748B]">Applications</p></div>
+        <div className="rounded-2xl border border-[#E2E8F0] dark:border-[#263554] bg-white dark:bg-[#131D31] p-5 space-y-3 text-sm">
+          <h2 className="font-bold text-[#0F172A] dark:text-[#F1F5F9]">Account Information</h2>
+          <p className="flex items-center gap-2 text-[#475569] dark:text-[#CBD5E1]"><Mail className="h-4 w-4 text-slate-400 dark:text-slate-500" /> {detail.email}</p>
+          <p className="flex items-center gap-2 text-[#475569] dark:text-[#CBD5E1]"><Phone className="h-4 w-4 text-slate-400 dark:text-slate-500" /> {detail.phoneNumber || 'Not provided'}</p>
+          <p className="flex items-center gap-2 text-[#475569] dark:text-[#CBD5E1]"><Calendar className="h-4 w-4 text-slate-400 dark:text-slate-500" /> Registered {formatDate(detail.createdAt)}</p>
+          <div className="border-t border-slate-100 dark:border-[#1E293B] pt-3 grid grid-cols-2 gap-3 text-center">
+            <div className="rounded-lg bg-[#F8FAFC] dark:bg-[#0B1220] p-3"><p className="text-lg font-bold text-[#0F172A] dark:text-[#F1F5F9]">{detail.vacancyCount}</p><p className="text-xs text-[#64748B] dark:text-[#94A3B8]">Vacancies</p></div>
+            <div className="rounded-lg bg-[#F8FAFC] dark:bg-[#0B1220] p-3"><p className="text-lg font-bold text-[#0F172A] dark:text-[#F1F5F9]">{detail.applicationCount}</p><p className="text-xs text-[#64748B] dark:text-[#94A3B8]">Applications</p></div>
           </div>
           {detail.employerProfile && (
-            <div className="border-t border-slate-100 pt-3">
-              <h3 className="flex items-center gap-1.5 font-semibold text-[#0F172A]"><Building2 className="h-4 w-4 text-brand-600" /> {detail.employerProfile.organizationName}</h3>
-              <p className="mt-1 text-xs text-[#64748B]">{detail.employerProfile.industry}</p>
-              <p className="mt-1 text-xs text-[#475569]">{detail.employerProfile.organizationDescription}</p>
+            <div className="border-t border-slate-100 dark:border-[#1E293B] pt-3">
+              <h3 className="flex items-center gap-1.5 font-semibold text-[#0F172A] dark:text-[#F1F5F9]"><Building2 className="h-4 w-4 text-brand-600 dark:text-brand-400" /> {detail.employerProfile.organizationName}</h3>
+              <p className="mt-1 text-xs text-[#64748B] dark:text-[#94A3B8]">{detail.employerProfile.industry}</p>
+              <p className="mt-1 text-xs text-[#475569] dark:text-[#CBD5E1]">{detail.employerProfile.organizationDescription}</p>
             </div>
           )}
         </div>
 
-        <div className="rounded-2xl border border-[#E2E8F0] bg-white p-5 lg:col-span-2">
-          <h2 className="flex items-center gap-2 text-base font-bold text-[#0F172A]"><Activity className="h-4.5 w-4.5 text-brand-600" /> Recent Audit Logs</h2>
-          {detail.recentLogs.length === 0 ? <p className="mt-4 text-sm text-[#64748B]">No activity recorded yet.</p> : (
+        <div className="rounded-2xl border border-[#E2E8F0] dark:border-[#263554] bg-white dark:bg-[#131D31] p-5 lg:col-span-2">
+          <h2 className="flex items-center gap-2 text-base font-bold text-[#0F172A] dark:text-[#F1F5F9]"><Activity className="h-4.5 w-4.5 text-brand-600 dark:text-brand-400" /> Recent Audit Logs</h2>
+          {detail.recentLogs.length === 0 ? <p className="mt-4 text-sm text-[#64748B] dark:text-[#94A3B8]">No activity recorded yet.</p> : (
             <div className="mt-4 space-y-2.5">
               {detail.recentLogs.map((l) => (
-                <div key={l.auditLogId} className="rounded-lg border border-slate-100 bg-[#F8FAFC] p-3">
-                  <div className="flex items-center justify-between gap-2"><span className="text-xs font-semibold text-brand-700">{l.actionType}</span><span className="text-xs text-[#94A3B8]">{formatDateTime(l.createdAt)}</span></div>
-                  <p className="mt-1 text-sm text-[#475569]">{l.actionDetails}</p>
+                <div key={l.auditLogId} className="rounded-lg border border-slate-100 dark:border-[#1E293B] bg-[#F8FAFC] dark:bg-[#0B1220] p-3">
+                  <div className="flex items-center justify-between gap-2"><span className="text-xs font-semibold text-brand-700 dark:text-brand-300">{l.actionType}</span><span className="text-xs text-[#94A3B8] dark:text-[#64748B]">{formatDateTime(l.createdAt)}</span></div>
+                  <p className="mt-1 text-sm text-[#475569] dark:text-[#CBD5E1]">{l.actionDetails}</p>
                 </div>
               ))}
             </div>

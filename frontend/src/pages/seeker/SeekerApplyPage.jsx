@@ -49,40 +49,40 @@ export default function SeekerApplyPage() {
   };
 
   if (loading) return <LoadingSpinner label="Preparing application form..." />;
-  if (!job) return <p className="text-sm text-red-600">Vacancy not found.</p>;
+  if (!job) return <p className="text-sm text-red-600 dark:text-red-400">Vacancy not found.</p>;
 
   return (
     <div className="space-y-6 max-w-3xl">
       <Breadcrumbs items={[{ label: 'Browse Jobs', to: '/seeker/jobs' }, { label: job.jobTitle, to: `/seeker/jobs/${job.vacancyId}` }, { label: 'Apply' }]} />
 
-      <div className="rounded-2xl border border-[#E2E8F0] bg-white p-5 flex items-center gap-4">
+      <div className="rounded-2xl border border-[#E2E8F0] dark:border-[#263554] bg-white dark:bg-[#131D31] p-5 flex items-center gap-4">
         <OrgAvatar name={job.employer.organizationName} logoUrl={job.employer.logoUrl} size="lg" />
         <div className="min-w-0 flex-1">
-          <h1 className="truncate text-xl font-bold text-[#0F172A]">{job.jobTitle}</h1>
-          <p className="text-sm text-[#64748B]">{job.employer.organizationName} · {job.location} · Due {formatDate(job.applicationDeadline)}</p>
+          <h1 className="truncate text-xl font-bold text-[#0F172A] dark:text-[#F1F5F9]">{job.jobTitle}</h1>
+          <p className="text-sm text-[#64748B] dark:text-[#94A3B8]">{job.employer.organizationName} · {job.location} · Due {formatDate(job.applicationDeadline)}</p>
         </div>
       </div>
 
       {job.hasApplied ? (
-        <div className="rounded-2xl border border-[#E2E8F0] bg-white p-8 text-center">
-          <CheckCircle2 className="mx-auto h-10 w-10 text-[#16A34A]" />
-          <h2 className="mt-3 text-lg font-bold text-[#0F172A]">Already Applied</h2>
-          <p className="mt-1 text-sm text-[#64748B]">You have already submitted an application for this position.</p>
+        <div className="rounded-2xl border border-[#E2E8F0] dark:border-[#263554] bg-white dark:bg-[#131D31] p-8 text-center">
+          <CheckCircle2 className="mx-auto h-10 w-10 text-[#16A34A] dark:text-[#4ADE80]" />
+          <h2 className="mt-3 text-lg font-bold text-[#0F172A] dark:text-[#F1F5F9]">Already Applied</h2>
+          <p className="mt-1 text-sm text-[#64748B] dark:text-[#94A3B8]">You have already submitted an application for this position.</p>
           <Link to="/seeker/applications" className="btn-primary mt-5">View My Applications</Link>
         </div>
       ) : cvDocs.length === 0 ? (
-        <div className="rounded-2xl border border-amber-200 bg-amber-50 p-6">
+        <div className="rounded-2xl border border-amber-200 dark:border-amber-800 bg-amber-50 dark:bg-amber-950/60 p-6">
           <div className="flex items-start gap-3">
-            <AlertCircle className="h-5 w-5 text-amber-600 shrink-0 mt-0.5" />
+            <AlertCircle className="h-5 w-5 text-amber-600 dark:text-amber-400 shrink-0 mt-0.5" />
             <div>
-              <h2 className="font-bold text-amber-900">CV Document Required</h2>
-              <p className="mt-1 text-sm text-amber-800">Please upload your CV (PDF or DOCX) before applying for this vacancy.</p>
+              <h2 className="font-bold text-amber-900 dark:text-amber-300">CV Document Required</h2>
+              <p className="mt-1 text-sm text-amber-800 dark:text-amber-300">Please upload your CV (PDF or DOCX) before applying for this vacancy.</p>
               <Link to="/seeker/documents" className="btn-primary mt-4 text-xs">Go to My Documents</Link>
             </div>
           </div>
         </div>
       ) : (
-        <form onSubmit={handleSubmit} className="rounded-2xl border border-[#E2E8F0] bg-white p-6 space-y-5">
+        <form onSubmit={handleSubmit} className="rounded-2xl border border-[#E2E8F0] dark:border-[#263554] bg-white dark:bg-[#131D31] p-6 space-y-5">
           <div>
             <label className="label-text">Select CV Document *</label>
             <select value={cvId} onChange={(e) => setCvId(e.target.value)} className="input-field" required>
@@ -90,10 +90,10 @@ export default function SeekerApplyPage() {
             </select>
           </div>
           <div>
-            <label className="label-text">Cover Letter <span className="text-slate-400 font-normal">(optional)</span></label>
+            <label className="label-text">Cover Letter <span className="text-slate-400 dark:text-slate-500 font-normal">(optional)</span></label>
             <textarea rows={6} value={coverLetter} onChange={(e) => setCoverLetter(e.target.value)} placeholder="Explain why you're a great fit..." className="input-field" maxLength={5000} />
           </div>
-          <div className="flex items-center justify-between border-t border-slate-100 pt-4">
+          <div className="flex items-center justify-between border-t border-slate-100 dark:border-[#1E293B] pt-4">
             <button type="button" onClick={() => navigate(-1)} className="btn-secondary"><ArrowLeft className="h-4 w-4" /> Cancel</button>
             <button type="submit" disabled={submitting} className="btn-primary">
               {submitting ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}
